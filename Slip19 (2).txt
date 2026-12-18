@@ -1,0 +1,102 @@
+Q1
+
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.metrics import r2_score
+
+df = pd.read_csv("Salary_positions.csv")
+print(df.head())
+print(df.shape)
+df.info()
+
+print(df.isnull().sum())
+df = df.dropna()
+
+X = df[["Level"]]
+y = df["Salary"]
+
+linear = LinearRegression()
+linear.fit(X, y)
+
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(X)
+
+model = LinearRegression()
+model.fit(X_poly, y)
+
+linear_pred = linear.predict(X)
+poly_pred = model.predict(X_poly)
+
+r1 = r2_score(y, linear_pred)
+r2 = r2_score(y, poly_pred)
+
+print("Linear R2 Score:", r1)
+print("Polynomial R2 Score:", r2)
+
+new_data = pd.DataFrame({"Level": [11, 12]})
+
+print("Linear Salary:", linear.predict(new_data))
+print("Polynomial Salary:", model.predict(poly.transform(new_data)))
+
+if r1 > r2:
+    print("Linear Regression fits better")
+elif r2 > r1:
+    print("Polynomial Regression fits better")
+else:
+    print("Both models fit equally well")
+
+
+
+Q2
+
+
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import CategoricalNB
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("weather.csv")
+print(df.head())
+print(df.shape)
+df.info()
+
+print(df.isnull().sum())
+df = df.dropna()
+
+le = LabelEncoder()
+
+for col in df.columns:
+    df[col] = le.fit_transform(df[col])
+
+print(df.head())
+
+X = df.drop("Play", axis=1)
+y = df["Play"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = CategoricalNB(min_categories=X.max().values + 1)
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Predicted Values:", y_pred)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+new_data = pd.DataFrame([[2, 0, 1, 1]], columns=X.columns)
+
+result = model.predict(new_data)
+
+if result[0] == 1:
+    print("Yes, Play Tennis")
+else:
+    print("No, Do Not Play Tennis")
+
+
+
+	

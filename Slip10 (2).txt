@@ -1,0 +1,94 @@
+Q1.
+
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+df = pd.read_csv("iris.csv")
+print(df.head())
+
+
+print(df.shape)
+
+
+df.info()
+
+print(df.isnull().sum())
+
+df = df.dropna()
+print(df.isnull().sum())
+
+
+
+X = df.drop("Species", axis=1)
+print(X.head())
+
+
+sc = StandardScaler()
+X = sc.fit_transform(X)
+
+
+pca = PCA(n_components=2)
+
+X_pca = pca.fit_transform(X)
+
+
+result = pd.DataFrame(X_pca, columns=["PC1", "PC2"])
+
+print(result.head())
+
+
+
+print("Original Shape:", X.shape)
+print("PCA Shape:", X_pca.shape)
+
+
+
+Q2
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import LabelEncoder
+
+
+
+df = pd.read_csv("iris.csv")
+print(df.head())
+
+
+print(df.shape)
+
+
+df.info()
+
+
+print(df.isnull().sum())
+
+
+df = df.dropna()
+print(df.isnull().sum())
+
+
+print(df["Species"].unique())
+
+
+le = LabelEncoder()
+
+df["Species"] = le.fit_transform(df["Species"])
+
+print(df.head())
+
+
+print(df["Species"].unique())
+
+
+
+
+
+plt.scatter(df["SepalLength"], df["SepalWidth"], c=df["Species"])
+
+plt.xlabel("Sepal Length")
+plt.ylabel("Sepal Width")
+plt.title("Iris Scatter Plot")
+plt.show()

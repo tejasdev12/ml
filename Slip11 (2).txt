@@ -1,0 +1,72 @@
+Q1.
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+df = pd.read_csv("boston_housing.csv")
+print(df.head())
+print(df.shape)
+df.info()
+
+print(df.isnull().sum())
+df = df.dropna()
+
+X = df[["RM"]]
+y = df["MEDV"]
+
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(X)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X_poly, y, test_size=0.2, random_state=42
+)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print("Predicted Values:", y_pred)
+print("R2 Score:", r2_score(y_test, y_pred))
+
+new_house = pd.DataFrame({"RM": [6.5]})
+price = model.predict(poly.transform(new_house))
+
+print("Predicted Price:", round(price[0], 2))
+
+
+
+Q2
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("banknote.csv")
+print(df.head())
+print(df.shape)
+df.info()
+
+print(df.isnull().sum())
+df = df.dropna()
+
+X = df.drop("Class", axis=1)
+y = df["Class"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Predicted Values:", y_pred)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+

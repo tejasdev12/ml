@@ -1,0 +1,85 @@
+Q1.
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("iris.csv")
+print(df.head())
+print(df.shape)
+df.info()
+
+print(df.isnull().sum())
+df = df.dropna()
+
+X = df.drop("Species", axis=1)
+y = df["Species"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = KNeighborsClassifier(n_neighbors=3)
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Predicted Values:", y_pred)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+new_data = pd.DataFrame([[5.1, 3.5, 1.4, 0.2]], columns=X.columns)
+
+print("Predicted Species:", model.predict(new_data))
+
+
+
+
+Q2.
+
+
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.metrics import r2_score
+
+df = pd.read_csv("Salary_positions.csv")
+print(df.head())
+print(df.shape)
+df.info()
+
+print(df.isnull().sum())
+df = df.dropna()
+
+X = df[["Level"]]
+y = df["Salary"]
+
+linear = LinearRegression()
+linear.fit(X, y)
+
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(X)
+
+model = LinearRegression()
+model.fit(X_poly, y)
+
+linear_pred = linear.predict(X)
+poly_pred = model.predict(X_poly)
+
+print("Linear R2 Score:", r2_score(y, linear_pred))
+print("Polynomial R2 Score:", r2_score(y, poly_pred))
+
+new_data = pd.DataFrame({"Level": [11, 12]})
+
+print("Linear Salary:", linear.predict(new_data))
+print("Polynomial Salary:", model.predict(poly.transform(new_data)))
+
+if r2_score(y, linear_pred) > r2_score(y, poly_pred):
+    print("Linear Regression fits better")
+else:
+    print("Polynomial Regression fits equally well or better")
+
+
+

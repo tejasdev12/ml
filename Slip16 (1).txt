@@ -1,0 +1,68 @@
+Q1
+
+
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+y = np.array([0, 0, 0, 1])
+
+model = Sequential()
+
+model.add(Dense(8, activation="relu", input_shape=(2,)))
+model.add(Dense(1, activation="sigmoid"))
+
+model.compile(optimizer="adam",
+              loss="binary_crossentropy",
+              metrics=["accuracy"])
+
+model.fit(X, y, epochs=1000, verbose=0)
+
+pred = model.predict(X, verbose=0)
+
+print("Predicted Values:")
+print((pred > 0.5).astype(int))
+
+model.summary()
+
+
+
+
+
+Q2
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+df = pd.read_csv("boston_housing.csv")
+print(df.head())
+print(df.shape)
+df.info()
+
+print(df.isnull().sum())
+df = df.dropna()
+
+X = df[["RM"]]
+y = df["MEDV"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Predicted Values:", y_pred)
+print("R2 Score:", r2_score(y_test, y_pred))
+
+new_house = pd.DataFrame({"RM": [6.5]})
+
+price = model.predict(new_house)
+
+print("Predicted House Price:", round(price[0], 2))

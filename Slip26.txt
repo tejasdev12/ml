@@ -1,0 +1,87 @@
+Q1
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("diabetes.csv")
+print(df.head())
+print(df.shape)
+df.info()
+
+print(df.isnull().sum())
+df = df.dropna()
+
+X = df.drop("Outcome", axis=1)
+y = df["Outcome"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+scores = []
+
+for k in range(1, 11):
+    model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))
+    score = cross_val_score(model, X_train, y_train, cv=5).mean()
+    scores.append(score)
+
+best_k = scores.index(max(scores)) + 1
+
+print("Optimal K:", best_k)
+
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=best_k))
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+new_data = pd.DataFrame(
+    [[6, 148, 72, 35, 150, 33.6, 0.627, 50]],
+    columns=X.columns
+)
+
+result = model.predict(new_data)
+
+print("Prediction:", result[0])
+
+if result[0] == 1:
+    print("Diabetic")
+else:
+    print("Not Diabetic")
+
+
+
+
+Q2
+
+
+import pandas as pd
+from mlxtend.frequent_patterns import apriori
+
+df = pd.read_csv("groceries.csv")
+print(df.head())
+print(df.shape)
+df.info()
+
+print(df.isnull().sum())
+df = df.dropna()
+
+df = df.astype(bool)
+
+result = apriori(df, min_support=0.25, use_colnames=True)
+
+print("Frequent Itemsets:")
+print(result)
+
+print("Items Bought Together:")
+print(result[result["itemsets"].apply(len) > 1])
+
+
+
+

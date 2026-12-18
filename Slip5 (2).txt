@@ -1,0 +1,155 @@
+Q1.
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+
+df = pd.read_csv("fuel_consumption.csv")
+print(df.head())
+
+
+print(df.shape)
+
+
+
+df.info()
+
+
+
+print(df.isnull().sum())
+
+
+df = df.dropna()
+print(df.isnull().sum())
+
+
+
+X = df[["EngineSize", "Cylinders", "Weight"]]
+y = df["FuelConsumption"]
+
+print(X.head())
+print(y.head())
+
+
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+
+
+print(X_train.shape)
+print(X_test.shape)
+
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+
+
+y_pred = model.predict(X_test)
+print(y_pred)
+
+
+
+print("R2 Score:", r2_score(y_test, y_pred))
+
+
+
+new_vehicle = pd.DataFrame({
+    "EngineSize": [2.0],
+    "Cylinders": [4],
+    "Weight": [1500]
+})
+
+result = model.predict(new_vehicle)
+
+print("Fuel Consumption:", round(result[0], 2), "L/100 km")
+
+
+
+
+
+Q2
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+
+
+df = pd.read_csv("iris.csv")
+print(df.head())
+
+
+
+print(df.shape)
+
+
+df.info()
+
+
+
+print(df.isnull().sum())
+
+
+
+df = df.dropna()
+print(df.isnull().sum())
+
+
+
+
+X = df[["SepalLength", "SepalWidth", "PetalLength", "PetalWidth"]]
+y = df["Species"]
+
+print(X.head())
+print(y.head())
+
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+
+
+print(X_train.shape)
+print(X_test.shape)
+
+
+model = KNeighborsClassifier(n_neighbors=3)
+model.fit(X_train, y_train)
+
+
+
+y_pred = model.predict(X_test)
+print(y_pred)
+
+
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+
+
+
+new_flower = pd.DataFrame({
+    "SepalLength": [5.1],
+    "SepalWidth": [3.5],
+    "PetalLength": [1.4],
+    "PetalWidth": [0.2]
+})
+
+result = model.predict(new_flower)
+
+print("Predicted Species:", result[0])
+
+
+

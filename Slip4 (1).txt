@@ -1,0 +1,130 @@
+Q1. 
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+
+
+df = pd.read_csv("mall_customers.csv")
+print(df.head())
+
+
+print(df.shape)
+
+
+
+df.info()
+
+
+
+print(df.isnull().sum())
+
+
+
+df = df.dropna()
+print(df.isnull().sum())
+
+
+
+X = df[["Annual Income", "Spending Score"]]
+print(X.head())
+
+
+
+
+model = KMeans(n_clusters=3, random_state=42, n_init=10)
+
+
+
+df["Cluster"] = model.fit_predict(X)
+print(df)
+
+
+print(model.cluster_centers_)
+
+
+plt.scatter(df["Annual Income"], df["Spending Score"], c=df["Cluster"])
+plt.xlabel("Annual Income")
+plt.ylabel("Spending Score")
+plt.title("K-Means Clustering")
+plt.show()
+
+
+Q2.
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+
+df = pd.read_csv("house_price.csv")
+print(df.head())
+
+
+
+print(df.shape)
+
+
+
+df.info()
+
+
+
+print(df.isnull().sum())
+
+
+
+df = df.dropna()
+print(df.isnull().sum())
+
+
+
+X = df[["Area"]]
+y = df["Price"]
+
+print(X.head())
+print(y.head())
+
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+
+
+print(X_train.shape)
+print(X_test.shape)
+
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+
+y_pred = model.predict(X_test)
+print(y_pred)
+
+
+
+
+print("R2 Score:", r2_score(y_test, y_pred))
+
+
+
+new_house = pd.DataFrame({"Area": [1500]})
+
+price = model.predict(new_house)
+
+print("Predicted Price:", round(price[0], 2), "Lakhs")
+
+
+
+
+
+
+
+
